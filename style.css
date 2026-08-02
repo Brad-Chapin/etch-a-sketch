@@ -19,3 +19,7 @@
   background-color: #00ffcc;
   transition: background-color 0s;
 }
+
+#newGrid {
+    margin: 40px;
+}
