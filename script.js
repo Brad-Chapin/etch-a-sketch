@@ -2,7 +2,7 @@ const buildGrid = function (rows, columns){
     let container = document.getElementById("grid-container");
     let totalCells = rows * columns;
     container.innerHTML = ""
-    
+
     for (let i = 1  ; i <= totalCells; i++){
         let cell = document.createElement("div");
         cell.classList.add("grid-cell");
@@ -14,6 +14,12 @@ const buildGrid = function (rows, columns){
     };
 };
 
+const randomRGB = function() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+}
 buildGrid(16,16);
 
 const container = document.getElementById('grid-container');
@@ -22,10 +28,12 @@ container.addEventListener('mousemove', (e) => {
   const target = e.target; 
   
   if (target && target.classList.contains('grid-cell')) {
+    target.style.backgroundColor = randomRGB();
     target.classList.add('trail');
     
     setTimeout(() => {
       target.classList.remove('trail');
+      target.style.backgroundColor = ''; 
     }, 400);
   }
 });
