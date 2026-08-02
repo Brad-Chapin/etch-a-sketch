@@ -33,7 +33,7 @@ container.addEventListener('mousemove', (e) => {
     
     setTimeout(() => {
       target.classList.remove('trail');
-      target.style.backgroundColor = ''; 
+    target.style.backgroundColor = ''; 
     }, 400);
   }
 });

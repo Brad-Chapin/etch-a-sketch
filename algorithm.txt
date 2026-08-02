@@ -1,0 +1,16 @@
+create a modular sketching prgram using javascript
+    create file structure and link files appropriately
+
+    create function to generate a 960 x 960 grid
+        clear the existing grid first to avoid conflicts
+        style the grid with a 1px dotted border for visibility
+    
+    create a mouse-over event listener with fading trail logic to create a color trail
+    ...that follows the mouse
+    
+    add a button to let the user generate a new grid layout
+        validate user input
+        create logic to turn the user input into a number and then generate a new grid
+
+    add logic to randomize the color of the mouse trail
+    
