@@ -14,3 +14,17 @@ const buildGrid = function (rows, columns){
 };
 
 buildGrid(16,16);
+
+const container = document.getElementById('grid-container');
+
+container.addEventListener('mousemove', (e) => {
+  const target = e.target; 
+  
+  if (target && target.classList.contains('grid-cell')) {
+    target.classList.add('trail');
+    
+    setTimeout(() => {
+      target.classList.remove('trail');
+    }, 400);
+  }
+});

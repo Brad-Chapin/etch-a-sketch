@@ -6,9 +6,16 @@
 }
 
 .grid-cell {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    border: 1px dotted black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px dotted black;
+  transition: background-color 0.5s ease;
+}
+
+
+.grid-cell.trail {
+  background-color: #00ffcc;
+  transition: background-color 0s;
 }
