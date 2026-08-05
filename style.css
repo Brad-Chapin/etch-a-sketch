@@ -20,6 +20,7 @@
   transition: background-color 0s;
 }
 
-#newGrid {
-    margin: 40px;
+#newGrid,
+#mode {
+    margin: 20px;
 }

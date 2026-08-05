@@ -14,12 +14,31 @@ const buildGrid = function (rows, columns){
     };
 };
 
+let currentColorMode = 'rainbow'; 
+let globalHue = 0;
+
 const randomRGB = function() {
       const r = Math.floor(Math.random() * 256);
       const g = Math.floor(Math.random() * 256);
       const b = Math.floor(Math.random() * 256);
       return `rgb(${r}, ${g}, ${b})`;
+
+
 }
+
+const getRainbowColor = function() {
+    globalHue = (globalHue + 2) % 360; 
+    return `hsl(${globalHue}, 100%, 50%)`;
+};
+
+const getColor = function() {
+    if (currentColorMode === 'rainbow') {
+        return getRainbowColor();
+    } else {
+        return randomRGB();
+    }
+};
+
 buildGrid(16,16);
 
 const container = document.getElementById('grid-container');
@@ -28,7 +47,7 @@ container.addEventListener('mousemove', (e) => {
   const target = e.target; 
   
   if (target && target.classList.contains('grid-cell')) {
-    target.style.backgroundColor = randomRGB();
+    target.style.backgroundColor = getColor();
     target.classList.add('trail');
     
     setTimeout(() => {
@@ -38,9 +57,9 @@ container.addEventListener('mousemove', (e) => {
   }
 });
 
-const button = document.getElementById("newGrid");
+const gridButton = document.getElementById("newGrid");
 
-button.addEventListener("click", (event)=> {
+gridButton.addEventListener("click", (event)=> {
     let newDimension = prompt("Give me a new grid size! One number, no greater than 100, please.");
       if (newDimension === null) {
         return; 
@@ -52,5 +71,16 @@ button.addEventListener("click", (event)=> {
     }
     else {
         buildGrid(newDimension, newDimension);
+    }
+});
+
+const modeButton = document.getElementById("mode");
+
+modeButton.addEventListener("click", (event)=> {
+    if (currentColorMode === "rainbow") {
+      currentColorMode = "random";
+    }
+    else {
+      currentColorMode = "rainbow";
     }
 });
