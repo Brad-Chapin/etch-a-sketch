@@ -79,8 +79,10 @@ const modeButton = document.getElementById("mode");
 modeButton.addEventListener("click", (event)=> {
     if (currentColorMode === "rainbow") {
       currentColorMode = "random";
+      modeButton.textContent = "rainbow";
     }
     else {
       currentColorMode = "rainbow";
+      modeButton.textContent = "random";
     }
 });
