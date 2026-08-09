@@ -60,6 +60,7 @@ container.addEventListener('mousemove', (e) => {
 const gridButton = document.getElementById("newGrid");
 
 gridButton.addEventListener("click", (event)=> {
+    gridButton.classList.add('spin-once');
     let newDimension = prompt("Give me a new grid size! One number, no greater than 100, please.");
       if (newDimension === null) {
         return; 
@@ -72,11 +73,15 @@ gridButton.addEventListener("click", (event)=> {
     else {
         buildGrid(newDimension, newDimension);
     }
+    gridButton.addEventListener("animationend", () =>{
+        gridButton.classList.remove("spin-once");
+    }, {once: true});
 });
 
 const modeButton = document.getElementById("mode");
 
 modeButton.addEventListener("click", (event)=> {
+    modeButton.classList.add('spin-once');
     if (currentColorMode === "rainbow") {
       currentColorMode = "random";
       modeButton.textContent = "rainbow";
@@ -85,4 +90,7 @@ modeButton.addEventListener("click", (event)=> {
       currentColorMode = "rainbow";
       modeButton.textContent = "random";
     }
+    modeButton.addEventListener("animationend", () =>{
+        modeButton.classList.remove("spin-once");
+    }, {once: true});
 });
